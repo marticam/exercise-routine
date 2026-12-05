@@ -186,7 +186,7 @@ details summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:14px;
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:" ▾";color:var(--muted)}
 details[open] summary::after{content:" ▴"}
-</style><div id="app"></div><script type="application/json" id="pesajes">{"pesajes":[{"p":"nury","f":"2026-11-16","peso":79.0,"grasa":43.2,"grasaKg":34.1,"musculo":42.3,"visceral":16},{"p":"katherine","f":"2026-11-15","peso":64.7,"grasa":38.9,"grasaKg":25.2,"musculo":37.3,"visceral":12},{"p":"lady","f":"2026-11-15","peso":74.6,"grasa":45.7,"grasaKg":34.1,"musculo":38.1,"visceral":17},{"p":"yessenia","f":"2026-11-17","peso":95.8,"grasa":48.2,"grasaKg":46.2,"musculo":46.3,"visceral":18},{"p":"johanna","f":"2026-11-15","peso":64.1,"grasa":37.5,"grasaKg":24.0,"musculo":37.8,"visceral":11}]}</script><script id="main">
+</style><div id="app"></div><script type="application/json" id="pesajes">{"pesajes":[{"p":"nury","f":"2026-11-16","peso":79.0,"grasa":43.2,"grasaKg":34.1,"musculo":42.3,"visceral":16},{"p":"katherine","f":"2026-11-14","peso":64.7,"grasa":38.9,"grasaKg":25.2,"musculo":37.3,"visceral":12},{"p":"lady","f":"2026-11-14","peso":74.6,"grasa":45.7,"grasaKg":34.1,"musculo":38.1,"visceral":17},{"p":"yessenia","f":"2026-11-17","peso":95.8,"grasa":48.2,"grasaKg":46.2,"musculo":46.3,"visceral":18},{"p":"johanna","f":"2026-11-14","peso":64.1,"grasa":37.5,"grasaKg":24.0,"musculo":37.8,"visceral":11},{"p":"nury","f":"2026-11-28","peso":78.7,"grasa":43.1,"grasaKg":33.9,"musculo":42.1,"visceral":15},{"p":"yessenia","f":"2026-11-29","peso":94.3,"grasa":48.0,"grasaKg":45.3,"musculo":46.0,"visceral":19},{"p":"katherine","f":"2026-12-01","peso":64.9,"grasa":38.5,"grasaKg":25.0,"musculo":37.6,"visceral":11},{"p":"lady","f":"2026-12-05","peso":71.3,"grasa":44.7,"grasaKg":31.9,"musculo":37.2,"visceral":16},{"p":"johanna","f":"2026-11-28","peso":63.1,"grasa":37.1,"grasaKg":23.4,"musculo":37.4,"visceral":10}]}</script><script id="main">
 (function(){
 'use strict';
 var S='script';
@@ -382,7 +382,8 @@ function standings(){
     if(!x.has)return ORDER.indexOf(x.pid)-ORDER.indexOf(y.pid);
     if(x.ok!==y.ok)return x.ok?-1:1;
     if(y.score!==x.score)return y.score-x.score;
-    return x.dv-y.dv;
+    if(x.dv!==y.dv)return x.dv-y.dv;
+    return y.dm-x.dm;
   });
   return rows;
 }
@@ -582,7 +583,7 @@ function rulesView(){
   '<section class="card"><ol class="rules">'+
   '<li><div><b>Puntaje.</b> Se resta el % de grasa final al inicial. Ejemplo: si empieza en 38.9% y termina en 35.4%, bajó <b>3.5 puntos</b>.</div></li>'+
   '<li><div><b>Condición del músculo.</b> La masa muscular final tiene que ser igual o mayor que la inicial. Se acepta hasta <b>0.5 kg menos</b>, por el margen de error de la báscula. Quien pierda más que eso no puede ganar.</div></li>'+
-  '<li><div><b>Desempate.</b> Si dos quedan iguales, gana quien más baje su grasa visceral.</div></li>'+
+  '<li><div><b>Desempate.</b> Si dos quedan iguales, gana quien más baje su grasa visceral. Si siguen empatadas, gana quien más masa muscular haya ganado (o menos haya perdido).</div></li>'+
   '<li><div><b>Mediciones válidas.</b> La inicial y la final se hacen en la misma báscula y con el mismo perfil (sexo, edad y estatura correctos). Ambas en ayunas, a la misma hora, después de ir al baño y antes de entrenar.</div></li>'+
   '</ol></section>'+
   '<div class="callout">En el ranking, el músculo se marca en <span class="chip good">verde</span> si subió, en <span class="chip warn">amarillo</span> si bajó hasta 0.5 kg (todavía vale) y en <span class="chip bad">rojo</span> si bajó más.</div>';
