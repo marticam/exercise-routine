@@ -137,7 +137,13 @@ main{padding-block:16px calc(56px + env(safe-area-inset-bottom,0px));display:fle
 .ex.done .chk svg{opacity:1}
 
 .warm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 16px;font-size:14px}
-.warm span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.warm > span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vids{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.warm .vids{margin-top:4px}
+.vid{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px 4px 8px;min-height:28px}
+.vid:hover{background:var(--sunk)}
+.vid svg{width:11px;height:11px;flex:none}
+.novid{font-size:12px;color:var(--muted)}
 
 .meal{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;padding:13px 16px}
 .meal .mn{font-weight:700;font-size:14px}
@@ -253,6 +259,7 @@ var IC={
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
   duo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   fork:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M17 3c-2 2-2 6 0 8v10"/></svg>',
@@ -336,6 +343,30 @@ var DAYS={
     {n:'Core: hollow hold + plancha lateral + toe touches',s:[3,3],r:['30 s · 30 s c/l · 15','40 s · 40 s c/l · 15'],d:'30 s',rir:['—','—'],tip:'Circuito: los tres seguidos y luego el descanso.'}]}
 };
 var DAY_ORDER=['lun','mar','mie','jue','vie'];
+/* Videos del PDF de Crunch (YouTube), por nombre de ejercicio. Los ejercicios "Extra" no traen video en el PDF. */
+var VIDEOS={
+  'Hip airplanes (rotación interna y externa)':'a1E58NGNQAE','90° hip swings':'Q-TSJPn7hgY','Wall hip rotation':'U5xZwDS3y0s','Russian baby maker':'wded1J-2uh0',
+  'Círculos con brazos abiertos, adelante y atrás':'2_RRPnGcT0o','Aperturas con abrazo':'hRtFMAcoEVE','Flexión de hombro + flexión de codo':'fJXiL_wFgcs',
+  'Retracción escapular con liga a 3 alturas':'ElfP40xan3A','Rotación externa con liga':'eLEdzv8Ir6s','Pull apart con liga':'yqvhBm8wix8',
+  'Sentadilla goblet con mancuerna':'aFl1CMMed3U','Sentadilla goblet con pausa':'aFl1CMMed3U',
+  'Hip thrust en máquina':'FxfmCg9AKvU','Hip thrust en máquina (bombeo)':'FxfmCg9AKvU','Hip thrust unilateral':'FBByS7Km37Q',
+  'Extensión de rodilla':'4v5cCeXBUQU','Abducción de cadera en polea':'qM62bFLAPGo','Aducción de cadera en polea':'LTp6mOsCKYE',
+  'Pantorrillas en máquina de pie':'yylKP8Nv8Hc','Flexión plantar sentada':'rNHG5O_QFaM',
+  'Sentadilla sumo con mancuerna en plataforma':'GEVurxdRGss','Flexión de rodilla en máquina sentada':'VTBHidRN-XA',
+  'Biserie core: toe touches con cadera a 90° + media plancha':[['Toe touches','z9wRSHwD1kA'],['Media plancha','NfSPOVXJFgg']],
+  'Biserie: elevación de cadera con pies elevados + puente de isquios isométrico':[['Elevación de cadera','qkQ8Ti6fgg4'],['Puente isométrico','Jmz3nwFdHqc']],
+  'Jalón supino en máquina':'nrL_dPUWw0o','Jalón prono en máquina':'9Sbkll6gzNk','Remo abierto en máquina':'XNTktBC4XDk',
+  'Reverse fly con mancuerna en banca':'lqwFYJdXniU','Flexión de codo en máquina':'Betyp6eFL88','Hiperextensión en máquina (enfoque glúteo)':'VXPK6d80AXw','Hollow hold':'fuHImU1OfOk',
+  'Press de pecho en máquina':'FZiNMdDRKzI','Press de hombro en máquina':'-D7ko7kA_vw','Push up en superficie elevada':'ud5oMhJqG84',
+  'Elevación lateral en máquina':'nO_gDfpVhy4','Extensión de codo copa':'YL2S1thrDTs','Fondo en banco':'57xv8tNMy_o',
+  'Core: plancha lateral + plancha dinámica':[['Plancha lateral','bzCvfTJ1fIc'],['Plancha dinámica','vgtaMVxeUBY']],
+  'Core: hollow hold + plancha lateral + toe touches':[['Hollow hold','fuHImU1OfOk'],['Plancha lateral','bzCvfTJ1fIc'],['Toe touches','z9wRSHwD1kA']]
+};
+function vidLinks(name){
+  var v=VIDEOS[name];if(!v)return '';
+  if(typeof v==='string')v=[['Video',v]];
+  return v.map(function(x){return '<a class="vid" href="https://youtu.be/'+x[1]+'" target="_blank" rel="noopener" aria-label="Ver video: '+esc(x[0]==='Video'?name:x[0])+' (abre YouTube)">'+IC.play+esc(x[0])+'</a>'}).join('');
+}
 var TRAIN_NOTE={
   alena:'<b>Para ti, Alena:</b> 8,000–10,000 pasos al día. Si te sobra tiempo, 10–15 min de caminata inclinada al final de los días de torso (no después de pierna). Es lo que más ayuda a bajar grasa sin robarle recuperación al músculo.',
   aida:'<b>Para ti, Aida:</b> no necesitas cardio extra aparte del tenis y el boxeo. Si un día de alta demanda llegas sin energía, sube carbos antes de entrenar (pestaña Comida) en vez de recortar series.'
@@ -546,7 +577,7 @@ function trainView(pid){
   s+='<div class="row-label">Día</div><div class="chips-row" role="tablist">'+DAY_ORDER.map(function(k){return '<button role="tab" data-day="'+k+'" aria-selected="'+(k===d)+'">'+DAYS[k].tab+' <span class="s">· '+DAYS[k].title.replace('Torso: ','').replace(' (opcional)','')+'</span></button>'}).join('')+'</div>';
   if(b===2)s+='<div class="callout warn"><b>Semana de descarga:</b> mismos ejercicios del bloque 2 con ~40 % menos series y RIR 3–4 (terminas cada serie sintiendo que podrías hacer 3–4 más). Es para que el cuerpo asimile 7 semanas de trabajo.</div>';
   var Wm=WARM[D.warm];
-  s+='<section class="card"><div class="list-head"><h3>'+Wm.t+'</h3></div><div class="list">'+Wm.items.map(function(x){return '<div class="row warm"><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join('')+'</div><div class="pad lead" style="border-top:1px solid var(--line);padding-block:10px">'+Wm.note+'</div></section>';
+  s+='<section class="card"><div class="list-head"><h3>'+Wm.t+'</h3></div><div class="list">'+Wm.items.map(function(x){var vl=vidLinks(x[0]);return '<div class="row warm"><span>'+x[0]+(vl?'<span class="vids">'+vl+'</span>':'')+'</span><span>'+x[1]+'</span></div>'}).join('')+'</div><div class="pad lead" style="border-top:1px solid var(--line);padding-block:10px">'+Wm.note+'</div></section>';
   var n=D.items.length,cnt=done.filter(Boolean).length;
   s+='<section class="card"><div class="list-head"><h3>'+D.title+' <span class="chip">'+D.dur+'</span></h3><span class="progress num">'+cnt+' / '+n+' completados</span></div><div class="pad lead" style="padding-block:8px 10px;border-bottom:1px solid var(--line)">'+blockName+' · Semana '+w+' · '+D.focus+'</div><div class="list">'+
     D.items.map(function(it,i){
@@ -554,7 +585,7 @@ function trainView(pid){
       var reps=it.r[bi],rir=b===2&&it.rir[bi]!=='—'?'3–4':it.rir[bi],extra=it.x?!!it.x[bi]:false;
       var tip=(bi===1&&it.tip2)?it.tip2:it.tip,maq=(bi===1&&it.n2)?(it.m2||''):(it.m||'');
       var on=!!done[i];
-      return '<div class="row ex'+(on?' done':'')+'"><button class="chk" data-chk="'+i+'" aria-pressed="'+on+'" aria-label="Marcar '+esc(name)+'">'+IC.check+'</button><div><div class="nm">'+esc(name)+(extra?' <span class="chip x">Extra</span>':'')+'</div><div class="how">'+tip+'</div><div class="meta"><span>Descanso <b>'+it.d+'</b></span>'+(rir!=='—'?'<span>RIR <b>'+rir+'</b></span>':'')+(maq?'<span>Máquina <b>'+maq+'</b></span>':'')+'</div></div><div class="sr">'+sets+' × '+reps+'</div></div>'}).join('')+
+      return '<div class="row ex'+(on?' done':'')+'"><button class="chk" data-chk="'+i+'" aria-pressed="'+on+'" aria-label="Marcar '+esc(name)+'">'+IC.check+'</button><div><div class="nm">'+esc(name)+(extra?' <span class="chip x">Extra</span>':'')+'</div><div class="how">'+tip+'</div><div class="meta"><span>Descanso <b>'+it.d+'</b></span>'+(rir!=='—'?'<span>RIR <b>'+rir+'</b></span>':'')+(maq?'<span>Máquina <b>'+maq+'</b></span>':'')+'</div>'+(function(){var vl=vidLinks(name);return vl?'<div class="vids">'+vl+'</div>':(extra?'<div class="vids"><span class="novid">Sin video en el PDF: pidan la técnica a un entrenador</span></div>':'')})()+'</div><div class="sr">'+sets+' × '+reps+'</div></div>'}).join('')+
     '</div><div class="pad" style="border-top:1px solid var(--line);padding-block:10px"><button class="btn small" data-act="resetday">Reiniciar este día</button></div></section>';
   s+=timerBlock();
   s+='<div class="callout">'+TRAIN_NOTE[pid]+'</div>';

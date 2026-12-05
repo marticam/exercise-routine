@@ -57,7 +57,13 @@ Entrega un resumen corto con hallazgos:
 ### 4. Construir
 1. Branch nuevo y copia de la estructura de `fitAlenaAida.html`. Las constantes a editar son `PEOPLE`, `ORDER`, `START`, `NEXT_INBODY`, `METAS`, `DAYS`, `WARM`, `TRAIN_NOTE`, `PLAN`, `MEALS`, `PORTIONS`, `CAL` y el JSON `inbody`.
 2. Colores por persona: valida la paleta con el script de `dataviz` (`validate_palette.js`) en modo claro y oscuro. Pares ya validados: `#b4533c/#3a69a8` en claro y `#c86650/#4f86d9` en oscuro.
-3. Agrega el enlace al `README.md`.
+3. **Videos del PDF:** los íconos ▷ de los PDFs de rutinas son links, pero el texto extraído no los trae.
+   - Busca el archivo en `Downloads` e instala `pypdf` con `pip --target` en el scratchpad.
+   - Lee las anotaciones `/Link` de cada página (`/A` → `/URI`, `/Rect`) y ordénalas por posición vertical: siguen el mismo orden que las filas de la tabla.
+   - Verifica los títulos con `https://www.youtube.com/oembed?url=<link>&format=json`.
+   - Guarda el resultado en el mapa `VIDEOS` (nombre del ejercicio → ID, o `[[etiqueta, ID], …]` en las biseries).
+   - Los ejercicios extra no tienen video: muestra "Sin video en el PDF".
+4. Agrega el enlace al `README.md`.
 
 ### 5. Verificar
 - `node .claude/skills/fit-app-personal/smoke.js <archivo.html> <ruta1,ruta2,...> <persona1,persona2>`: renderiza cada vista, pestaña, semana y día, y falla si aparece `undefined` o `NaN`.
